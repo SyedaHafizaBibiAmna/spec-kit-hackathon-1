@@ -15,10 +15,10 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://your-username.github.io', // Change to your GitHub Pages URL
+  url: 'https://spec-kit-hackathon-1.vercel.app/', // Change to your GitHub Pages URL
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/ros2-education/', // Change to your repo name
+  baseUrl: '/', // Change to your repo name
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
