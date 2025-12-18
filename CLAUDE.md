@@ -208,3 +208,13 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- JavaScript/TypeScript + Docusaurus 2.x (001-docusaurus-ui-upgrade)
+
+## Recent Changes
+- 001-docusaurus-ui-upgrade: Added Docusaurus UI upgrade with modern styling and improved navigation
+- 004-vla-integration: Added VLA Integration for robotics applications
+- 003-digital-twin-sim: Added Digital Twin Simulation module
+
+**Last updated**: 2025-12-18

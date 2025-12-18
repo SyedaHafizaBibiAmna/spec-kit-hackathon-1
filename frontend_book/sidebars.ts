@@ -24,6 +24,7 @@ const sidebars: SidebarsConfig = {
         'module-1/chapter-2-python-agents-ros2',
         'module-1/chapter-3-urdf-humanoid',
       ],
+      collapsed: false, // Keep this section expanded by default
     },
     {
       type: 'category',
@@ -33,6 +34,7 @@ const sidebars: SidebarsConfig = {
         'module-2/chapter-5-unity-environment',
         'module-2/chapter-6-sensor-simulation',
       ],
+      collapsed: true, // Collapse other sections by default
     },
     {
       type: 'category',
@@ -42,6 +44,7 @@ const sidebars: SidebarsConfig = {
         'module-3/chapter-8-isaac-ros',
         'module-3/chapter-9-nav2-humanoids',
       ],
+      collapsed: true,
     },
     {
       type: 'category',
@@ -51,6 +54,7 @@ const sidebars: SidebarsConfig = {
         'module-4/chapter-11-cognitive-planning',
         'module-4/chapter-12-capstone-flow',
       ],
+      collapsed: true,
     },
   ],
 

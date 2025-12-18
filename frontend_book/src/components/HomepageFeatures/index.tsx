@@ -11,32 +11,33 @@ type FeatureItem = {
 
 const FeatureList: FeatureItem[] = [
   {
-    title: 'Easy to Use',
+    title: 'ROS 2 Fundamentals',
     Svg: require('@site/static/img/undraw_docusaurus_mountain.svg').default,
     description: (
       <>
-        Docusaurus was designed from the ground up to be easily installed and
-        used to get your website up and running quickly.
+        Master the core concepts of Robot Operating System 2, including nodes, topics,
+        services, and actions for building distributed robotic applications.
       </>
+      
     ),
   },
   {
-    title: 'Focus on What Matters',
+    title: 'Humanoid Robotics',
     Svg: require('@site/static/img/undraw_docusaurus_tree.svg').default,
     description: (
       <>
-        Docusaurus lets you focus on your docs, and we&apos;ll do the chores. Go
-        ahead and move your docs into the <code>docs</code> directory.
+        Learn to develop applications for humanoid robots with focus on locomotion,
+        manipulation, and human-robot interaction.
       </>
     ),
   },
   {
-    title: 'Powered by React',
+    title: 'Simulation & AI',
     Svg: require('@site/static/img/undraw_docusaurus_react.svg').default,
     description: (
       <>
-        Extend or customize your website layout by reusing React. Docusaurus can
-        be extended while reusing the same header and footer.
+        Explore Gazebo simulation, NVIDIA Isaac ecosystem, and Vision-Language-Action
+        models for intelligent robotic systems.
       </>
     ),
   },
@@ -44,13 +45,17 @@ const FeatureList: FeatureItem[] = [
 
 function Feature({title, Svg, description}: FeatureItem) {
   return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} role="img" />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
+    <div className={clsx('col', styles.feature)}>
+      <div className={clsx('card', styles.card)}>
+        <div className={clsx('card__body', styles.cardBody)}>
+          <div className="text--center padding-bottom--md">
+            <Svg className={styles.featureSvg} role="img" />
+          </div>
+          <div className="text--center padding-horiz--md">
+            <Heading as="h3" className={styles.featureTitle}>{title}</Heading>
+            <p className={styles.featureDescription}>{description}</p>
+          </div>
+        </div>
       </div>
     </div>
   );

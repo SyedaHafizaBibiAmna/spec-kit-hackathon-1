@@ -1,30 +1,273 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Custom CSS for Docusaurus UI Upgrade
+ * Enhanced styling with modern design principles
  */
 
-/* You can override the default Infima variables here. */
+/* CSS Custom Properties - Modern Design System */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  /* Primary Color Palette */
+  --ifm-color-primary: #2962ff; /* Modern blue primary */
+  --ifm-color-primary-dark: #2962ff;
+  --ifm-color-primary-darker: #2962ff;
+  --ifm-color-primary-darkest: #0039cb;
+  --ifm-color-primary-light: #4d79ff;
+  --ifm-color-primary-lighter: #618dff;
+  --ifm-color-primary-lightest: #90b4ff;
+
+  /* Secondary Colors */
+  --ifm-color-secondary: #607d8b;
+  --ifm-color-secondary-dark: #455a64;
+  --ifm-color-secondary-light: #78909c;
+
+  /* Neutral Colors */
+  --ifm-color-gray-0: #ffffff; /* Background */
+  --ifm-color-gray-100: #f5f5f5;
+  --ifm-color-gray-200: #eeeeee;
+  --ifm-color-gray-300: #e0e0e0;
+  --ifm-color-gray-400: #bdbdbd;
+  --ifm-color-gray-500: #9e9e9e;
+  --ifm-color-gray-600: #757575;
+  --ifm-color-gray-700: #616161;
+  --ifm-color-gray-800: #424242;
+  --ifm-color-gray-900: #212121;
+
+  /* Spacing Scale - Based on 8px grid system */
+  --ifm-spacing-vertical: 1rem;
+  --ifm-spacing-horizontal: 1rem;
+  --ifm-global-spacing: 0.5rem; /* Base unit of 4px */
+  --ifm-spacing-xs: 0.25rem; /* 4px */
+  --ifm-spacing-sm: 0.5rem; /* 8px */
+  --ifm-spacing-md: 1rem; /* 16px */
+  --ifm-spacing-lg: 1.5rem; /* 24px */
+  --ifm-spacing-xl: 2rem; /* 32px */
+  --ifm-spacing-2xl: 3rem; /* 48px */
+  --ifm-spacing-3xl: 4rem; /* 64px */
+
+  /* Typography Scale */
+  --ifm-h1-font-size: 2.5rem; /* 40px */
+  --ifm-h2-font-size: 2rem;   /* 32px */
+  --ifm-h3-font-size: 1.75rem; /* 28px */
+  --ifm-h4-font-size: 1.5rem;  /* 24px */
+  --ifm-h5-font-size: 1.25rem; /* 20px */
+  --ifm-h6-font-size: 1rem;    /* 16px */
+  --ifm-font-size-base: 1rem;  /* 16px */
+  --ifm-font-size-sm: 0.875rem; /* 14px */
+  --ifm-font-size-xs: 0.75rem;  /* 12px */
+
+  /* Line Heights */
+  --ifm-line-height-base: 1.6;
+  --ifm-line-height-computed: 1.25;
+
+  /* Font Families */
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --ifm-font-family-monospace: 'Fira Code', Consolas, 'Roboto Mono', Monaco, 'Courier New', monospace;
+
+  /* Font Weights */
+  --ifm-font-weight-light: 300;
+  --ifm-font-weight-normal: 400;
+  --ifm-font-weight-semibold: 500;
+  --ifm-font-weight-bold: 600;
+
+  /* Border Radius */
+  --ifm-global-radius: 8px;
+  --ifm-global-radius-sm: 4px;
+  --ifm-global-radius-lg: 12px;
+  --ifm-global-radius-xl: 16px;
+  --ifm-global-radius-full: 50%;
+
+  /* Shadows */
+  --ifm-global-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --ifm-global-shadow-md: 0 2px 4px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.08);
+  --ifm-global-shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.12);
+  --ifm-global-shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.16), 0 16px 32px rgba(0, 0, 0, 0.16);
+
+  /* Z-index scale */
+  --ifm-z-index-dropdown: 1000;
+  --ifm-z-index-scrim: 1010;
+  --ifm-z-index-sticky: 1020;
+  --ifm-z-index-fixed: 1030;
+  --ifm-z-index-modal-backdrop: 1040;
+  --ifm-z-index-modal: 1050;
+  --ifm-z-index-popover: 1060;
+  --ifm-z-index-tooltip: 1070;
+
+  /* Code block styling */
+  --ifm-code-border-radius: 6px;
+  --ifm-code-font-size: 0.875rem;
+  --ifm-pre-background: #f6f8fa;
+  --ifm-pre-border-radius: 8px;
+  --ifm-pre-padding: 1rem;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
+/* Dark theme custom properties */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #4d79ff; /* Lighter blue for dark mode */
+  --ifm-color-primary-dark: #2962ff;
+  --ifm-color-primary-darker: #0039cb;
+  --ifm-color-primary-darkest: #0022a3;
+  --ifm-color-primary-light: #618dff;
+  --ifm-color-primary-lighter: #90b4ff;
+  --ifm-color-primary-lightest: #c0d4ff;
+
+  --ifm-color-gray-0: #212121; /* Background */
+  --ifm-color-gray-100: #2d2d2d;
+  --ifm-color-gray-200: #3c3c3c;
+  --ifm-color-gray-300: #4d4d4d;
+  --ifm-color-gray-400: #616161;
+  --ifm-color-gray-500: #757575;
+  --ifm-color-gray-600: #9e9e9e;
+  --ifm-color-gray-700: #bdbdbd;
+  --ifm-color-gray-800: #e0e0e0;
+  --ifm-color-gray-900: #f5f5f5;
+
+  --ifm-pre-background: #2d2d2d;
+}
+
+/* Enhanced typography styles */
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  font-weight: var(--ifm-font-weight-semibold);
+  line-height: var(--ifm-line-height-computed);
+  margin-bottom: var(--ifm-spacing-md);
+}
+
+.markdown h1 {
+  font-size: var(--ifm-h1-font-size);
+  margin-top: calc(var(--ifm-spacing-2xl) * 1.5);
+}
+
+.markdown h2 {
+  font-size: var(--ifm-h2-font-size);
+  margin-top: var(--ifm-spacing-2xl);
+}
+
+.markdown h3 {
+  font-size: var(--ifm-h3-font-size);
+  margin-top: var(--ifm-spacing-xl);
+}
+
+.markdown h4 {
+  font-size: var(--ifm-h4-font-size);
+  margin-top: var(--ifm-spacing-lg);
+}
+
+/* Enhanced code block styling */
+code {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ifm-code-font-size);
+  border-radius: var(--ifm-code-border-radius);
+  padding: 0.2rem 0.4rem;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Enhanced button styles */
+.button {
+  border-radius: var(--ifm-global-radius);
+  font-weight: var(--ifm-font-weight-semibold);
+  transition: all 0.2s ease-in-out;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ifm-global-shadow-lg);
+}
+
+/* Enhanced card/container styles */
+.card {
+  border-radius: var(--ifm-global-radius-lg);
+  box-shadow: var(--ifm-global-shadow-md);
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  box-shadow: var(--ifm-global-shadow-xl);
+}
+
+/* Improved spacing throughout */
+.container {
+  padding: 0 var(--ifm-spacing-md);
+}
+
+/* Responsive design improvements */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1200px;
+    padding: 0 var(--ifm-spacing-lg);
+  }
+}
+
+/* Enhanced sidebar styling */
+.menu {
+  border-radius: var(--ifm-global-radius-lg);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+/* Footer enhancements */
+.footer {
+  background-color: var(--ifm-color-gray-100);
+  padding: var(--ifm-spacing-2xl) 0;
+}
+
+[data-theme='dark'] .footer {
+  background-color: var(--ifm-color-gray-900);
+}
+
+/* Improved accessibility focus states */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--ifm-global-radius-sm);
+}
+
+/* Enhanced accessibility for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Better contrast for text in various contexts */
+:root {
+  --ifm-color-emphasis-0: var(--ifm-color-gray-0);
+  --ifm-color-emphasis-100: var(--ifm-color-gray-100);
+  --ifm-color-emphasis-200: var(--ifm-color-gray-200);
+  --ifm-color-emphasis-300: var(--ifm-color-gray-300);
+  --ifm-color-emphasis-400: var(--ifm-color-gray-400);
+  --ifm-color-emphasis-500: var(--ifm-color-gray-500);
+  --ifm-color-emphasis-600: var(--ifm-color-gray-600);
+  --ifm-color-emphasis-700: var(--ifm-color-gray-700);
+  --ifm-color-emphasis-800: var(--ifm-color-gray-800);
+  --ifm-color-emphasis-900: var(--ifm-color-gray-900);
+  --ifm-color-emphasis-1000: var(--ifm-color-gray-900);
+}
+
+/* Ensure sufficient contrast for all text elements */
+code,
+pre,
+.markdown blockquote {
+  color: var(--ifm-color-emphasis-900);
+}
+
+[data-theme='dark'] code,
+[data-theme='dark'] pre,
+[data-theme='dark'] .markdown blockquote {
+  color: var(--ifm-color-emphasis-100);
 }

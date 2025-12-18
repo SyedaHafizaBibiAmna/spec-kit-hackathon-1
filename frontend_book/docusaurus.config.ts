@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'ROS 2 Education',
+  title: 'Physical AI & Humanoid Robotics',
   tagline: 'Learn ROS 2 for Humanoid Robotics',
   favicon: 'img/favicon.ico',
 
@@ -68,6 +68,20 @@ const config: Config = {
     ],
   ],
 
+  // Additional theme configuration for enhanced UI
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap',
+      type: 'text/css',
+      rel: 'stylesheet',
+    },
+    {
+      href: 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&display=swap',
+      type: 'text/css',
+      rel: 'stylesheet',
+    },
+  ],
+
   themeConfig: {
     // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
@@ -75,9 +89,9 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'ROS 2 Education',
+      title: 'Physical AI & Humanoid Robotics',
       logo: {
-        alt: 'ROS 2 Education Logo',
+        alt: 'Physical AI & Humanoid Robotics Logo',
         src: 'img/logo.svg',
       },
       items: [
@@ -85,10 +99,11 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'tutorialSidebar',
           position: 'left',
-          label: 'Module 1',
+          label: 'Modules',
+          className: 'navbar__module-link', // Custom class for styling
         },
         {
-          href: 'https://github.com/your-username/ros2-education',
+          href: 'https://github.com/SyedaHafizaBibiAmna/spec-kit-hackathon-1.git',
           label: 'GitHub',
           position: 'right',
         },
