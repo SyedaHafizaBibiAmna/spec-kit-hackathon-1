@@ -25,6 +25,33 @@ const sidebars: SidebarsConfig = {
         'module-1/chapter-3-urdf-humanoid',
       ],
     },
+    {
+      type: 'category',
+      label: 'Module 2: The Digital Twin (Gazebo & Unity)',
+      items: [
+        'module-2/chapter-4-gazebo-physics',
+        'module-2/chapter-5-unity-environment',
+        'module-2/chapter-6-sensor-simulation',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Module 3: The AI-Robot Brain (NVIDIA Isaac)',
+      items: [
+        'module-3/chapter-7-isaac-sim',
+        'module-3/chapter-8-isaac-ros',
+        'module-3/chapter-9-nav2-humanoids',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Module 4: Vision-Language-Action (VLA)',
+      items: [
+        'module-4/chapter-10-voice-to-action',
+        'module-4/chapter-11-cognitive-planning',
+        'module-4/chapter-12-capstone-flow',
+      ],
+    },
   ],
 
   // But you can create a sidebar manually
