@@ -1,0 +1,170 @@
+openapi: 3.0.1
+info:
+  title: RAG Agent API
+  description: API for interacting with the Retrieval-Augmented Generation agent
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Development server
+
+paths:
+  /query:
+    post:
+      summary: Submit a query to the RAG agent
+      description: Sends a query to the RAG agent and receives a context-grounded response
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RAGQueryRequest'
+      responses:
+        '200':
+          description: Successful response from the RAG agent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RAGQueryResponse'
+        '400':
+          description: Bad request - invalid query format
+        '500':
+          description: Internal server error
+
+  /health:
+    get:
+      summary: Health check for the RAG agent service
+      description: Returns the health status of the RAG agent and its dependencies
+      responses:
+        '200':
+          description: Health check successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+components:
+  schemas:
+    RAGQueryRequest:
+      type: object
+      properties:
+        query:
+          type: string
+          description: The user's query to be processed by the RAG agent
+          example: "What are the key concepts in chapter 1?"
+        top_k:
+          type: integer
+          description: Number of context chunks to retrieve (default 5)
+          default: 5
+        similarity_threshold:
+          type: number
+          format: float
+          description: Minimum similarity threshold for retrieved chunks (default 0.7)
+          default: 0.7
+      required:
+        - query
+
+    RAGQueryResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the response
+        query_id:
+          type: string
+          description: Identifier for the original query
+        response:
+          type: string
+          description: The RAG agent's response to the query
+        retrieved_contexts:
+          type: array
+          items:
+            $ref: '#/components/schemas/RetrievedContext'
+        grounding_validation:
+          $ref: '#/components/schemas/GroundingValidation'
+        execution_time:
+          type: number
+          format: float
+          description: Time taken to process the query in seconds
+        timestamp:
+          type: string
+          format: date-time
+          description: When the response was generated
+
+    RetrievedContext:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the retrieved context chunk
+        content:
+          type: string
+          description: The content of the retrieved chunk
+        source_document:
+          type: string
+          description: Reference to the source document
+        similarity_score:
+          type: number
+          format: float
+          description: Similarity score from vector search (0.0-1.0)
+        position:
+          type: integer
+          description: Position of the chunk in the original document
+        metadata:
+          type: object
+          additionalProperties: true
+          description: Additional metadata about the source
+
+    GroundingValidation:
+      type: object
+      properties:
+        is_valid:
+          type: boolean
+          description: Whether the response is properly grounded in the retrieved context
+        confidence_score:
+          type: number
+          format: float
+          description: Confidence in the grounding validity (0.0-1.0)
+        citations:
+          type: array
+          items:
+            type: string
+          description: Citations to specific parts of retrieved context
+        validation_details:
+          type: object
+          description: Detailed information about the validation process
+
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: Overall health status
+          enum: [healthy, degraded, unavailable]
+        timestamp:
+          type: string
+          format: date-time
+          description: When the health check was performed
+        services:
+          type: object
+          properties:
+            qdrant:
+              $ref: '#/components/schemas/ServiceHealth'
+            openai_api:
+              $ref: '#/components/schemas/ServiceHealth'
+            agent_service:
+              $ref: '#/components/schemas/ServiceHealth'
+        details:
+          type: object
+          additionalProperties: true
+          description: Additional health details
+
+    ServiceHealth:
+      type: object
+      properties:
+        status:
+          type: string
+          description: Health status of the service
+          enum: [healthy, degraded, unavailable]
+        details:
+          type: string
+          description: Additional details about the service status
