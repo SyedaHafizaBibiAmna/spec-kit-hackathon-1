@@ -1,0 +1,253 @@
+openapi: 3.0.3
+info:
+  title: RAG Chatbot API
+  description: API for connecting frontend documentation sites to RAG backend services
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+  - url: https://api.rag-chatbot.example.com
+    description: Production server
+
+paths:
+  /api/query:
+    post:
+      summary: Submit a query to the RAG system
+      description: Send a user query to the backend RAG service and receive a contextual response
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+      responses:
+        '200':
+          description: Successful response with RAG-generated answer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - apiKey: []
+
+  /api/chat:
+    post:
+      summary: Submit a chat message with conversation context
+      description: Send a user message in a conversation context and receive a contextual response
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Successful response with RAG-generated answer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - apiKey: []
+
+  /api/health:
+    get:
+      summary: Check the health status of the RAG service
+      description: Verify that the RAG backend service is available and responding
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Service is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    QueryRequest:
+      type: object
+      required:
+        - query
+      properties:
+        query:
+          type: string
+          description: The user's query text
+          example: "How do I configure the authentication settings?"
+        context:
+          type: string
+          description: Optional context information (e.g., current page URL)
+          example: "https://docs.example.com/authentication"
+        sessionId:
+          type: string
+          description: Optional session identifier for maintaining conversation context
+          example: "sess_1234567890"
+
+    QueryResponse:
+      type: object
+      required:
+        - response
+        - sources
+        - sessionId
+      properties:
+        response:
+          type: string
+          description: The RAG-generated response text
+          example: "To configure authentication settings, you need to..."
+        sources:
+          type: array
+          description: List of sources used to generate the response
+          items:
+            $ref: '#/components/schemas/Source'
+        sessionId:
+          type: string
+          description: Session identifier for maintaining conversation context
+          example: "sess_1234567890"
+        confidence:
+          type: number
+          description: Confidence score of the response (0-1)
+          example: 0.95
+
+    ChatRequest:
+      allOf:
+        - $ref: '#/components/schemas/QueryRequest'
+        - type: object
+          properties:
+            history:
+              type: array
+              description: Previous conversation history
+              items:
+                $ref: '#/components/schemas/Message'
+
+    ChatResponse:
+      allOf:
+        - $ref: '#/components/schemas/QueryResponse'
+        - type: object
+          properties:
+            followupQuestions:
+              type: array
+              description: Suggested follow-up questions
+              items:
+                type: string
+                example: "What are the security considerations?"
+
+    Message:
+      type: object
+      required:
+        - role
+        - content
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+          description: The role of the message sender
+        content:
+          type: string
+          description: The message content
+          example: "How do I configure the authentication settings?"
+
+    Source:
+      type: object
+      required:
+        - id
+        - content
+        - url
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the source
+          example: "doc_123"
+        content:
+          type: string
+          description: The source content used for the response
+          example: "Authentication can be configured using the auth settings..."
+        url:
+          type: string
+          description: URL where the source content came from
+          example: "https://docs.example.com/authentication"
+        title:
+          type: string
+          description: Title of the source document
+          example: "Authentication Configuration Guide"
+        similarityScore:
+          type: number
+          description: Similarity score of this source to the query (0-1)
+          example: 0.87
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error code
+          example: "QUERY_TOO_LONG"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "Query exceeds maximum length of 2000 characters"
+
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - timestamp
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded, unavailable]
+          description: Overall health status
+          example: "healthy"
+        timestamp:
+          type: string
+          format: date-time
+          description: Time when the health check was performed
+          example: "2025-12-24T10:00:00Z"
+        services:
+          type: object
+          description: Health status of individual services
+          properties:
+            rag_backend:
+              type: string
+              enum: [healthy, degraded, unavailable]
+            vector_database:
+              type: string
+              enum: [healthy, degraded, unavailable]
+
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication and rate limiting

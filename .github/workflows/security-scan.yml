@@ -1,0 +1,64 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 0 * * 1'  # Weekly on Monday at 00:00 UTC
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [3.11]
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install uv
+        cd backend
+        uv pip install -r requirements.txt
+
+    - name: Install security tools
+      run: |
+        pip install pip-audit safety
+
+    - name: Run pip-audit security scan
+      run: |
+        cd backend
+        pip-audit --requirement requirements.txt || echo "Security vulnerabilities found - check logs"
+
+    - name: Run safety check
+      run: |
+        cd backend
+        safety check --file requirements.txt --full-report || echo "Safety issues found - check logs"
+
+    - name: Upload security scan results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: security-scan-results
+        path: |
+          backend/security-scan-results.txt
+        retention-days: 30
+
+    - name: Create security scan summary
+      run: |
+        echo "Security scan completed" > backend/security-scan-summary.txt
+        echo "Date: $(date)" >> backend/security-scan-summary.txt
+        echo "Branch: ${{ github.ref }}" >> backend/security-scan-summary.txt
+        echo "Commit: ${{ github.sha }}" >> backend/security-scan-summary.txt
+        cat backend/security-scan-summary.txt

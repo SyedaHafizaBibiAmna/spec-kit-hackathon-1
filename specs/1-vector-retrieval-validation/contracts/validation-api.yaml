@@ -1,0 +1,314 @@
+openapi: 3.0.0
+info:
+  title: Vector Retrieval Validation API
+  description: API for validating vector retrieval pipelines in RAG systems
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+
+paths:
+  /api/validation/single:
+    post:
+      summary: Validate a single retrieval query
+      description: Executes a single query against the vector database and validates the results
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SingleValidationRequest'
+      responses:
+        '200':
+          description: Validation completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationResult'
+        '400':
+          description: Invalid request parameters
+        '500':
+          description: Internal server error during validation
+
+  /api/validation/batch:
+    post:
+      summary: Validate multiple retrieval queries in batch
+      description: Executes multiple queries in batch mode and returns validation results
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchValidationRequest'
+      responses:
+        '200':
+          description: Batch validation completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchValidationResult'
+        '400':
+          description: Invalid request parameters
+        '500':
+          description: Internal server error during validation
+
+  /api/validation/pipeline:
+    post:
+      summary: Run comprehensive pipeline validation
+      description: Executes a complete end-to-end validation of the retrieval pipeline
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PipelineValidationRequest'
+      responses:
+        '200':
+          description: Pipeline validation completed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PipelineValidationResult'
+        '400':
+          description: Invalid request parameters
+        '500':
+          description: Internal server error during validation
+
+  /api/validation/health:
+    get:
+      summary: Check validation service health
+      description: Returns health status of the validation service and its dependencies
+      responses:
+        '200':
+          description: Health check successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+
+components:
+  schemas:
+    SingleValidationRequest:
+      type: object
+      properties:
+        query_text:
+          type: string
+          description: The query text to validate
+        expected_document_ids:
+          type: array
+          items:
+            type: string
+          description: Expected document IDs for validation
+        top_k:
+          type: integer
+          default: 5
+          description: Number of results to retrieve
+        similarity_threshold:
+          type: number
+          format: float
+          default: 0.7
+          description: Minimum similarity threshold
+      required:
+        - query_text
+
+    BatchValidationRequest:
+      type: object
+      properties:
+        queries:
+          type: array
+          items:
+            $ref: '#/components/schemas/SingleValidationRequest'
+          description: Array of validation queries to execute
+        batch_size:
+          type: integer
+          default: 10
+          description: Number of queries to process in parallel
+        timeout_seconds:
+          type: number
+          format: float
+          default: 30
+          description: Timeout for each query
+      required:
+        - queries
+
+    PipelineValidationRequest:
+      type: object
+      properties:
+        num_samples:
+          type: integer
+          default: 100
+          description: Number of sample queries to test
+        top_k:
+          type: integer
+          default: 5
+          description: Number of results to retrieve per query
+        similarity_threshold:
+          type: number
+          format: float
+          default: 0.7
+          description: Minimum similarity threshold
+        validation_type:
+          type: string
+          enum: [comprehensive, performance, accuracy]
+          default: comprehensive
+          description: Type of validation to perform
+
+    ValidationResult:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the validation result
+        query_id:
+          type: string
+          description: Reference to the validation query
+        retrieved_chunks:
+          type: array
+          items:
+            $ref: '#/components/schemas/RetrievedChunk'
+          description: Chunks returned by the system
+        validation_metrics:
+          $ref: '#/components/schemas/ValidationMetrics'
+        execution_time:
+          type: number
+          format: float
+          description: Time taken to execute the query in seconds
+        status:
+          type: string
+          enum: [pass, fail, partial]
+          description: Validation status
+        timestamp:
+          type: string
+          format: date-time
+          description: When the validation was executed
+
+    BatchValidationResult:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the batch validation
+        query_count:
+          type: integer
+          description: Number of queries in the batch
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationResult'
+          description: Individual validation results
+        summary_metrics:
+          $ref: '#/components/schemas/ValidationMetrics'
+        execution_time:
+          type: number
+          format: float
+          description: Total execution time in seconds
+        timestamp:
+          type: string
+          format: date-time
+          description: When the batch validation was executed
+
+    PipelineValidationResult:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the pipeline validation
+        validation_type:
+          type: string
+          enum: [comprehensive, performance, accuracy]
+        metrics:
+          $ref: '#/components/schemas/ValidationMetrics'
+        detailed_results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationResult'
+        summary_report:
+          type: string
+          description: Text summary of the validation results
+        execution_time:
+          type: number
+          format: float
+          description: Total execution time in seconds
+        timestamp:
+          type: string
+          format: date-time
+          description: When the validation was executed
+
+    RetrievedChunk:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the retrieved chunk
+        content:
+          type: string
+          description: The text content of the retrieved chunk
+        similarity_score:
+          type: number
+          format: float
+          description: Similarity score from the vector search
+        source_document:
+          type: string
+          description: Reference to the source document
+        metadata:
+          type: object
+          additionalProperties: true
+          description: Additional metadata associated with the chunk
+        position:
+          type: integer
+          description: Position of the chunk in the original document
+
+    ValidationMetrics:
+      type: object
+      properties:
+        precision:
+          type: number
+          format: float
+          description: Precision of the retrieval results
+        recall:
+          type: number
+          format: float
+          description: Recall of the retrieval results
+        f1_score:
+          type: number
+          format: float
+          description: F1 score combining precision and recall
+        mean_reciprocal_rank:
+          type: number
+          format: float
+          description: Mean reciprocal rank of relevant results
+        latency:
+          type: number
+          format: float
+          description: Query execution time in seconds
+        throughput:
+          type: number
+          format: float
+          description: Queries per second
+        relevance_score:
+          type: number
+          format: float
+          description: Overall relevance of retrieved content
+
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [healthy, degraded, unavailable]
+          description: Overall health status
+        timestamp:
+          type: string
+          format: date-time
+          description: When the health check was performed
+        services:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              status:
+                type: string
+                enum: [healthy, degraded, unavailable]
+              details:
+                type: string
+                description: Additional details about service status
